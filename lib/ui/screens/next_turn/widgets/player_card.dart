@@ -18,16 +18,21 @@ class PlayerCard extends StatelessWidget {
       height: 190.0,
       padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20.0),
       decoration: BoxDecoration(
-          color: Colors.white,
+          color: EquinomixColors.bgSurfaceGlass,
           border: !active
-              ? Border.all(color: Colors.black, width: 4.0)
-              : Border.all(color: const Color(0xFFC92E2E), width: 5.0),
+              ? Border.all(color: EquinomixColors.borderGlassHover, width: 2.0)
+              : Border.all(color: EquinomixColors.cyan, width: 2.5),
           borderRadius: BorderRadius.circular(25.0),
           boxShadow: <BoxShadow>[
             !active
-                ? const BoxShadow(color: Colors.black, offset: Offset(2.0, 2.0))
+                ? const BoxShadow(
+                    color: Color(0x66000000),
+                    blurRadius: 12.0,
+                    offset: Offset(0, 4.0))
                 : const BoxShadow(
-                    color: Color(0xFFC92E2E), offset: Offset(2.0, 2.0))
+                    color: Color(0x3300E5FF),
+                    blurRadius: 16.0,
+                    offset: Offset(0, 4.0))
           ]),
       child: Row(
         children: <Widget>[
@@ -39,7 +44,7 @@ class PlayerCard extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100.0),
                   child: Image.asset(
-                    "assets/images/player_default.png",
+                    player.playerAvatar.image.path,
                   ),
                 ),
               ),
@@ -50,8 +55,8 @@ class PlayerCard extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 2.0, right: 1.0),
                 transform: Matrix4.translation(Vector3(-1.0, 5.0, 0)),
                 decoration: BoxDecoration(
-                    color: const Color(0xffBFF3FF),
-                    border: Border.all(color: Colors.black, width: 2.0),
+                    color: EquinomixColors.bgDark,
+                    border: Border.all(color: EquinomixColors.cyan, width: 2.0),
                     borderRadius: BorderRadius.circular(50.0)),
                 child: Text(
                   skillManager.getPlayerSkill(player).level.toString(),
@@ -69,8 +74,8 @@ class PlayerCard extends StatelessWidget {
                 alignment: Alignment.center,
                 padding: const EdgeInsets.only(top: 3.0),
                 decoration: BoxDecoration(
-                    color: const Color(0xffBFF3FF),
-                    border: Border.all(color: Colors.black, width: 2.0),
+                    color: EquinomixColors.bgDark,
+                    border: Border.all(color: EquinomixColors.cyan, width: 2.0),
                     borderRadius: BorderRadius.circular(50.0)),
                 child: Text(
                   player.name,

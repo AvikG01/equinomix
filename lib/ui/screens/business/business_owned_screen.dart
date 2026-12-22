@@ -132,7 +132,9 @@ class _BusinessOwnedScreenState extends State<BusinessOwnedScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     _buildOwnedBusinessesColumn(),
-                    _buildBusinessDetailsColumn(context),
+                    Builder(
+                        builder: (context) =>
+                            _buildBusinessDetailsColumn(context)),
                   ],
                 ),
               ]

@@ -130,7 +130,7 @@ class _InvestmentsScreenState extends State<InvestmentsScreen> {
           children: <Widget>[
             _buildStockMarketColumn(),
             const SizedBox(width: 24.0),
-            _buildInvestmentDetailsColumn(context),
+            Builder(builder: (context) => _buildInvestmentDetailsColumn(context)),
           ],
         ),
       ],
@@ -475,7 +475,7 @@ class _InvestmentsScreenState extends State<InvestmentsScreen> {
               Row(
                 children: <Widget>[
                   AlphaButton(
-                    width: 160.0,
+                    width: 170.0,
                     height: 52.0,
                     title: "Buy Stake",
                     icon: Icons.add_shopping_cart_rounded,
@@ -484,7 +484,7 @@ class _InvestmentsScreenState extends State<InvestmentsScreen> {
                   ),
                   const SizedBox(width: 16.0),
                   AlphaButton(
-                    width: 160.0,
+                    width: 175.0,
                     height: 52.0,
                     title: "Liquidate",
                     icon: Icons.sell_rounded,

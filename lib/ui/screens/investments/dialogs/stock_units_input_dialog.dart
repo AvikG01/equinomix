@@ -49,17 +49,24 @@ class StockUnitsInputDialog extends StatelessWidget {
               ],
               decoration: InputDecoration(
                 hintText: "Enter units",
-                hintStyle: const TextStyle(color: Colors.grey),
+                hintStyle: const TextStyle(color: EquinomixColors.textMuted),
                 filled: true,
-                fillColor: Colors.white,
-                contentPadding: const EdgeInsets.all(12.0),
+                fillColor: EquinomixColors.bgVoid,
+                contentPadding: const EdgeInsets.all(14.0),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12.0),
-                  borderSide: const BorderSide(color: Colors.black, width: 3.5),
+                  borderSide: const BorderSide(
+                      color: EquinomixColors.borderGlassHover, width: 1.5),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.0),
+                  borderSide: const BorderSide(
+                      color: EquinomixColors.borderGlassHover, width: 1.5),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12.0),
-                  borderSide: const BorderSide(color: Colors.black, width: 3.5),
+                  borderSide:
+                      const BorderSide(color: EquinomixColors.cyan, width: 2.0),
                 ),
               ),
             )),
