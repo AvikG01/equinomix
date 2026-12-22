@@ -112,7 +112,7 @@ class _CarScreenState extends State<CarScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             _buildCarListingsColumn(),
-            _buildCarDetailsColumn(context),
+            Builder(builder: (context) => _buildCarDetailsColumn(context)),
           ],
         ),
       ],

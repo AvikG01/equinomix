@@ -1,3 +1,4 @@
+import 'package:alpha/styles.dart';
 import 'package:flutter/material.dart';
 
 /// Creates a custom snackbar widget in the style of the game.\
@@ -47,19 +48,28 @@ class _AlphaSnackbarState extends State<AlphaSnackbar>
                 padding: const EdgeInsets.fromLTRB(20.0, .0, 20.0, .0),
                 alignment: Alignment.centerLeft,
                 decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: Colors.black, width: 4.0),
+                    color: EquinomixColors.bgSurfaceElevated,
+                    border: Border.all(
+                        color: EquinomixColors.cyan.withValues(alpha: 0.65),
+                        width: 1.5),
                     borderRadius: BorderRadius.circular(15.0),
                     boxShadow: const <BoxShadow>[
                       BoxShadow(
-                        color: Colors.black,
-                        offset: Offset(1.0, 3.0),
-                      )
+                        color: Colors.black54,
+                        blurRadius: 16.0,
+                        offset: Offset(0.0, 4.0),
+                      ),
+                      BoxShadow(
+                        color: Color(0x2200E5FF),
+                        blurRadius: 12.0,
+                      ),
                     ]),
                 child: Text(
                   widget.message,
                   style: const TextStyle(
-                      fontWeight: FontWeight.w700, fontSize: 18.0),
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16.0,
+                      color: Colors.white),
                 ),
               ),
             ));

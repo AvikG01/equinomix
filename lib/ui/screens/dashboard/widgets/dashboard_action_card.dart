@@ -66,7 +66,7 @@ class _DashboardActionCardState extends State<DashboardActionCard> {
                 children: <Widget>[
                   // Image stage
                   Container(
-                    height: 180.0,
+                    height: 162.0,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: const Color(0xFF0C1626),
@@ -87,7 +87,7 @@ class _DashboardActionCardState extends State<DashboardActionCard> {
                     ),
                     child: widget.image != null
                         ? Padding(
-                            padding: const EdgeInsets.all(16.0),
+                            padding: const EdgeInsets.all(14.0),
                             child: Image.asset(
                               widget.image!.path,
                               fit: BoxFit.contain,
@@ -95,59 +95,63 @@ class _DashboardActionCardState extends State<DashboardActionCard> {
                           )
                         : null,
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.title.toUpperCase(),
-                          style: TextStyle(
-                            fontFamily: "LexendMega",
-                            fontWeight: FontWeight.w800,
-                            fontSize: 18.0,
-                            letterSpacing: 1.0,
-                            color: _hover ? EquinomixColors.cyan : Colors.white,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20.0, 14.0, 20.0, 14.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.title.toUpperCase(),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: "LexendMega",
+                              fontWeight: FontWeight.w800,
+                              fontSize: 17.0,
+                              letterSpacing: 1.0,
+                              color: _hover ? EquinomixColors.cyan : Colors.white,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 6.0),
-                        Text(
-                          widget.description,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: "Plus Jakarta Sans",
-                            fontWeight: FontWeight.w500,
-                            fontSize: 13.0,
-                            color: EquinomixColors.textSecondary,
-                            height: 1.4,
+                          const SizedBox(height: 6.0),
+                          Text(
+                            widget.description,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: "Plus Jakarta Sans",
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12.5,
+                              color: EquinomixColors.textSecondary,
+                              height: 1.35,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 14.0),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(8.0),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: _hover
-                                    ? EquinomixColors.cyan
-                                    : EquinomixColors.bgDark,
-                                border: Border.all(
-                                  color: EquinomixColors.borderGlass,
-                                  width: 1.0,
+                          const Spacer(),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(8.0),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: _hover
+                                      ? EquinomixColors.cyan
+                                      : EquinomixColors.bgDark,
+                                  border: Border.all(
+                                    color: EquinomixColors.borderGlass,
+                                    width: 1.0,
+                                  ),
                                 ),
-                              ),
-                              child: Icon(
-                                Icons.arrow_forward_rounded,
-                                size: 16.0,
-                                color: _hover ? Colors.black : EquinomixColors.cyan,
-                              ),
-                            )
-                          ],
-                        )
-                      ],
+                                child: Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 16.0,
+                                  color: _hover ? Colors.black : EquinomixColors.cyan,
+                                ),
+                              )
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ],

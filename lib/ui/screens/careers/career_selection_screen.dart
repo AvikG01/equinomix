@@ -4,7 +4,6 @@ import 'package:alpha/services.dart';
 import 'package:alpha/styles.dart';
 import 'package:alpha/ui/common/alpha_button.dart';
 import 'package:alpha/ui/common/alpha_scaffold.dart';
-import 'package:alpha/ui/common/alpha_scrollbar.dart';
 import 'package:alpha/ui/screens/careers/dialogs/confirm_job_dialog.dart';
 import 'package:alpha/ui/screens/careers/dialogs/job_success_dialog.dart';
 import 'package:alpha/ui/screens/dashboard/dashboard_screen.dart';
@@ -24,8 +23,6 @@ class _JobSelectionScreenState extends State<JobSelectionScreen> {
   late final List<CareerSector> careers;
 
   Job _selectedJob = Job.unemployed;
-
-  final ScrollController _scrollController = ScrollController();
 
   /// Event Handlers
   void _handleOnTapCard(JobSelectionCard card, BuildContext context) {
@@ -107,19 +104,9 @@ class _JobSelectionScreenState extends State<JobSelectionScreen> {
         children: <Widget>[
           const SizedBox(height: 10),
           // This is the list of job cards of the jobs from career type
-          Expanded(
-            child: AlphaScrollbar(
-              controller: _scrollController,
-              child: SingleChildScrollView(
-                controller: _scrollController,
-                scrollDirection: Axis.vertical,
-                physics: const ClampingScrollPhysics(),
-                child: Column(
-                  children: _buildJobCards(),
-                ),
-              ),
-            ),
-          )
+          Column(
+            children: _buildJobCards(),
+          ),
         ]);
   }
 
