@@ -150,8 +150,17 @@ class _AuthScreenState extends State<AuthScreen>
   void _showSuccessSnackbar(String msg) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text("🛡️ $msg"),
+        content: Text(
+          "🛡️ $msg",
+          style: const TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         backgroundColor: EquinomixColors.emerald,
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -422,7 +431,7 @@ class _AuthScreenState extends State<AuthScreen>
                     ),
                     const SizedBox(width: 8),
                     AlphaButton(
-                      width: 120,
+                      width: 145,
                       height: 44,
                       title: "Log Out",
                       color: EquinomixColors.coral,
@@ -467,7 +476,7 @@ class _AuthScreenState extends State<AuthScreen>
               ),
             ],
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
 
             // Tab Bar
             Container(
@@ -499,12 +508,12 @@ class _AuthScreenState extends State<AuthScreen>
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
             // Tab View Body
             Container(
               constraints: const BoxConstraints(maxWidth: 960),
-              height: 480,
+              height: 380,
               child: TabBarView(
                 controller: _tabController,
                 children: [
@@ -520,12 +529,12 @@ class _AuthScreenState extends State<AuthScreen>
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 14),
 
             if (auth.isAuthenticated)
               AlphaButton(
-                width: 320,
-                height: 56,
+                width: 360,
+                height: 54,
                 title: "Launch Simulation Dashboard",
                 color: EquinomixColors.emerald,
                 icon: Icons.rocket_launch_rounded,
@@ -538,7 +547,7 @@ class _AuthScreenState extends State<AuthScreen>
                 },
               ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 20),
           ],
         );
       },
@@ -1013,8 +1022,8 @@ class _PersonaCard extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           AlphaButton(
-            width: 110,
-            height: 40,
+            width: 145,
+            height: 42,
             title: "Authorize",
             color: badgeColor,
             onTap: onSelect,

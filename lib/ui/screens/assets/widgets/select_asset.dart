@@ -81,13 +81,17 @@ class _SelectableAssetState extends State<SelectableAsset> {
               const SizedBox(height: 25.0),
               Text(
                 widget.title,
+                textAlign: TextAlign.center,
                 style: TextStyles.bold24,
               ),
               const SizedBox(height: 8.0),
               Text(
                 widget.description,
                 textAlign: TextAlign.center,
-                style: TextStyles.medium18.copyWith(height: 1.6),
+                style: TextStyles.medium17.copyWith(
+                  height: 1.5,
+                  color: EquinomixColors.textSecondary,
+                ),
               ),
             ],
           ),

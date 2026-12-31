@@ -55,7 +55,8 @@ class PersonalLifeCard extends StatelessWidget {
           const SizedBox(height: 5.0),
           Text(status.description,
               textAlign: TextAlign.center,
-              style: TextStyles.medium17.copyWith(height: 1.6)),
+              style: TextStyles.medium17.copyWith(
+                  height: 1.5, color: EquinomixColors.textSecondary)),
         ],
       ),
     );
@@ -65,12 +66,12 @@ class PersonalLifeCard extends StatelessWidget {
 Color mapStatusToColor(PersonalLifeStatus status) {
   switch (status) {
     case PersonalLifeStatus.single:
-      return const Color(0xFFE7FBFF);
+      return const Color(0xFF0D2833);
     case PersonalLifeStatus.dating:
-      return const Color(0xFFFFE0F0);
+      return const Color(0xFF2D1226);
     case PersonalLifeStatus.marriage:
-      return const Color(0xFFFFF4D1);
+      return const Color(0xFF2B220E);
     case PersonalLifeStatus.family:
-      return const Color(0xFFE7D9FF);
+      return const Color(0xFF1E1338);
   }
 }

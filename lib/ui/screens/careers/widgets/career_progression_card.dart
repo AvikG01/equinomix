@@ -96,7 +96,7 @@ class _GenericTitleValue extends StatelessWidget {
         children: [
           Text(title,
               style:
-                  TextStyles.bold17.copyWith(color: const Color(0xFF383838))),
+                  TextStyles.bold17.copyWith(color: EquinomixColors.textSecondary)),
           Text(value, style: TextStyles.bold25),
         ],
       ),

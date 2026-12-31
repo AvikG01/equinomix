@@ -63,7 +63,7 @@ class _OwnedCarsScreenState extends State<OwnedCarsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   _buildCarListingsColumn(),
-                  _buildCarDetailsColumn(context),
+                  Builder(builder: (context) => _buildCarDetailsColumn(context)),
                 ],
               ),
             ]

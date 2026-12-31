@@ -48,6 +48,10 @@ class _AlphaButtonState extends State<AlphaButton> {
   @override
   Widget build(BuildContext context) {
     final effectiveColor = widget.color ?? EquinomixColors.cyan;
+    final bool isCompact = widget.width <= 170.0 || widget.height <= 46.0;
+    final double horizontalPadding = isCompact ? 12.0 : 18.0;
+    final double iconSize = isCompact ? 18.0 : 24.0;
+    final double iconGap = isCompact ? 6.0 : 8.0;
 
     return MouseRegion(
       cursor: widget.disabled ? SystemMouseCursors.basic : SystemMouseCursors.click,
@@ -61,7 +65,7 @@ class _AlphaButtonState extends State<AlphaButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(horizontal: 22.0, vertical: 8.0),
+          padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: 8.0),
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
@@ -106,11 +110,13 @@ class _AlphaButtonState extends State<AlphaButton> {
                   widget.title.toUpperCase(),
                   textAlign: TextAlign.center,
                   maxLines: 1,
+                  minFontSize: 8.0,
+                  stepGranularity: 0.5,
                   style: TextStyle(
                     fontFamily: "LexendMega",
                     fontWeight: FontWeight.w800,
-                    fontSize: widget.fontSize ?? 17.0,
-                    letterSpacing: 1.2,
+                    fontSize: widget.fontSize ?? (isCompact ? 13.0 : 17.0),
+                    letterSpacing: isCompact ? 0.8 : 1.2,
                     color: !widget.disabled
                         ? (_hover ? Colors.white : effectiveColor)
                         : EquinomixColors.textMuted,
@@ -118,10 +124,10 @@ class _AlphaButtonState extends State<AlphaButton> {
                 ),
               ),
               if (widget.disableIcon != true) ...[
-                const SizedBox(width: 8.0),
+                SizedBox(width: iconGap),
                 Icon(
                   widget.icon ?? Icons.arrow_forward_rounded,
-                  size: 24.0,
+                  size: iconSize,
                   color: !widget.disabled
                       ? (_hover ? Colors.white : effectiveColor)
                       : EquinomixColors.textMuted,

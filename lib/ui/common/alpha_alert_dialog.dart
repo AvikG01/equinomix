@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:alpha/styles.dart';
 import 'package:alpha/ui/common/alpha_button.dart';
+import 'package:alpha/ui/common/alpha_scaffold.dart';
 import 'package:alpha/ui/common/alpha_scrollbar.dart';
 import 'package:alpha/ui/common/should_render_widget.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class AlphaAlertDialog extends StatelessWidget {
         duration: show ? const Duration(milliseconds: 300) : Durations.short4,
         curve: Curves.easeOutCubic,
         width: show ? 680.0 : 0.0,
-        height: show ? (height ?? 420.0) : 0.0,
+        height: show ? (height ?? 450.0) : 0.0,
         padding: const EdgeInsets.all(22.0),
         decoration: BoxDecoration(
           color: EquinomixColors.bgSurfaceElevated,
@@ -89,8 +90,17 @@ class DialogButtonData {
     this.onTap,
   });
 
-  static DialogButtonData cancel(BuildContext context) =>
-      DialogButtonData(title: "Dismiss", onTap: () => Navigator.of(context).pop());
+  static DialogButtonData cancel(BuildContext context) => DialogButtonData(
+      title: "Dismiss",
+      onTap: () {
+        final scaffoldState =
+            context.findAncestorStateOfType<AlphaScaffoldState>();
+        if (scaffoldState != null) {
+          scaffoldState.dismissDialog();
+        } else {
+          Navigator.of(context).maybePop();
+        }
+      });
 
   static DialogButtonData confirm({void Function()? onTap}) =>
       DialogButtonData(title: "Confirm Action", onTap: onTap);
@@ -114,7 +124,7 @@ class _AlertDialogContents extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(maxWidth: 630.0, maxHeight: 370.0),
+      constraints: const BoxConstraints(maxWidth: 630.0, maxHeight: 400.0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,

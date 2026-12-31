@@ -149,10 +149,10 @@ class _PlayerCreationScreenState extends State<PlayerCreationScreen> {
                                         hintStyle: TextStyles.medium18,
                                         border: InputBorder.none),
                                   )),
-                              const SizedBox(height: 25.0),
+                              const SizedBox(height: 16.0),
                               const Padding(
                                 padding:
-                                    EdgeInsets.only(left: 10.0, bottom: 10.0),
+                                    EdgeInsets.only(left: 10.0, bottom: 8.0),
                                 child: Text(
                                   "Colour",
                                   style: TextStyles.bold24,
@@ -169,10 +169,10 @@ class _PlayerCreationScreenState extends State<PlayerCreationScreen> {
                                       .toList(),
                                 ),
                               ),
-                              const SizedBox(height: 30.0),
+                              const SizedBox(height: 18.0),
                               const Padding(
                                 padding:
-                                    EdgeInsets.only(left: 10.0, bottom: 10.0),
+                                    EdgeInsets.only(left: 10.0, bottom: 8.0),
                                 child: Text(
                                   "Starting Career",
                                   style: TextStyles.bold24,
@@ -208,8 +208,8 @@ class _PlayerCreationScreenState extends State<PlayerCreationScreen> {
                                                     "  (\$${_selectedStartingJob.salary.toInt()})",
                                                 style: TextStyles.bold20
                                                     .copyWith(
-                                                        color: const Color(
-                                                            0xFF3D8544)))
+                                                        color: EquinomixColors
+                                                            .emerald))
                                           ],
                                         ),
                                       ),
@@ -223,10 +223,10 @@ class _PlayerCreationScreenState extends State<PlayerCreationScreen> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 30.0),
+                              const SizedBox(height: 18.0),
                               const Padding(
                                 padding:
-                                    EdgeInsets.only(left: 10.0, bottom: 10.0),
+                                    EdgeInsets.only(left: 10.0, bottom: 8.0),
                                 child: Text(
                                   "Life Goal",
                                   style: TextStyles.bold24,

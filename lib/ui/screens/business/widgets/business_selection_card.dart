@@ -39,7 +39,7 @@ class BusinessSelectionCard extends StatelessWidget {
               const SizedBox(height: 18.0),
               Text("Est. Revenue",
                   style: TextStyles.bold20
-                      .copyWith(color: const Color(0xFF383838))),
+                      .copyWith(color: EquinomixColors.textSecondary)),
               Text(
                 businessManager
                     .calculateBusinessEarnings(business)
@@ -49,7 +49,7 @@ class BusinessSelectionCard extends StatelessWidget {
               const SizedBox(height: 8.0),
               Text("Initial Cost",
                   style: TextStyles.bold20
-                      .copyWith(color: const Color(0xFF383838))),
+                      .copyWith(color: EquinomixColors.textSecondary)),
               Text(
                 business.initialCost.prettyCurrency,
                 style: TextStyles.bold25,
@@ -85,10 +85,11 @@ class BusinessCardTag extends StatelessWidget {
         children: [
           Transform.translate(
               offset: const Offset(-2.5, -3.0),
-              child: Text(emoji, style: TextStyles.medium18)),
+              child: Text(emoji,
+                  style: TextStyles.medium18.copyWith(color: Colors.black87))),
           Text(
             title,
-            style: TextStyles.medium15,
+            style: TextStyles.medium15.copyWith(color: Colors.black87),
           )
         ],
       ),

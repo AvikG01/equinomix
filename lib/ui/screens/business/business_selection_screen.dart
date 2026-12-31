@@ -213,8 +213,8 @@ class _BusinessSelectionScrenState extends State<BusinessSelectionScren> {
                     Text(_selectedBusiness.sector.name,
                         style: TextStyles.bold23),
                     Text("Competitors",
-                        style:
-                            TextStyles.bold16.copyWith(color: Colors.black87)),
+                        style: TextStyles.bold16
+                            .copyWith(color: EquinomixColors.textSecondary)),
                     const SizedBox(height: 5.0),
                     SizedBox(
                       height: 38.0,

@@ -178,9 +178,16 @@ class CardFront extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 30.0),
-            Text(opportunity.title, style: TextStyles.bold30),
+            Text(opportunity.title,
+                textAlign: TextAlign.center,
+                style: TextStyles.bold30.copyWith(color: const Color(0xFF0F172A))),
             const SizedBox(height: 10.0),
-            Text(opportunity.description, style: TextStyles.bold18),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Text(opportunity.description,
+                  textAlign: TextAlign.center,
+                  style: TextStyles.bold18.copyWith(color: const Color(0xFF1E293B))),
+            ),
           ]),
         ));
   }

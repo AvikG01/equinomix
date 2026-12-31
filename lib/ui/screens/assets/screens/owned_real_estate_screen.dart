@@ -66,7 +66,9 @@ class _OwnedRealEstateScreenState extends State<OwnedRealEstateScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   _buildRealEstateListingsColumn(),
-                  _buildRealEstateDetailsColumn(context),
+                  Builder(
+                      builder: (context) =>
+                          _buildRealEstateDetailsColumn(context)),
                 ],
               ),
             ]

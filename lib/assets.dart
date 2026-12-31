@@ -112,7 +112,7 @@ enum AlphaAsset {
 
   // Real Estate
   realEstateHdb(path: "${ImagePaths.root}/real_estate/hdb.png"),
-  realEstateHdb2(path: "${ImagePaths.root}/real_estate/hdb2.png"),
+  realEstateHdb2(path: "${ImagePaths.root}/real_estate/hdb_2.png"),
   realEstateCondo(path: "${ImagePaths.root}/real_estate/condo.png"),
   realEstateBungalow(path: "${ImagePaths.root}/real_estate/bungalow.png"),
   realEstateBungalow2(path: "${ImagePaths.root}/real_estate/bungalow2.png"),

@@ -1,6 +1,5 @@
 import 'package:alpha/logic/data/player.dart';
 import 'package:alpha/styles.dart';
-import 'package:alpha/ui/common/alpha_container.dart';
 import 'package:flutter/material.dart';
 
 class LifeGoalSelector extends StatelessWidget {
@@ -16,12 +15,32 @@ class LifeGoalSelector extends StatelessWidget {
       scale: selected ? 1.08 : 1.0,
       duration: Durations.short3,
       curve: Curves.easeInOut,
-      child: AlphaContainer(
+      child: Container(
         width: 180.0,
         height: 205.0,
-        color: const Color(0xFFFFFFEC),
         padding: const EdgeInsets.only(top: 15.0, left: 10.0, right: 10.0),
-        shadowOffset: selected ? const Offset(0.0, 5.0) : null,
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFF132A3E) : EquinomixColors.bgCard,
+          borderRadius: BorderRadius.circular(16.0),
+          border: Border.all(
+            color: selected
+                ? EquinomixColors.cyan
+                : EquinomixColors.borderGlassHover,
+            width: selected ? 2.0 : 1.5,
+          ),
+          boxShadow: [
+            const BoxShadow(
+              color: Color(0x66000000),
+              blurRadius: 16.0,
+              offset: Offset(0, 6.0),
+            ),
+            if (selected)
+              BoxShadow(
+                color: EquinomixColors.cyan.withValues(alpha: 0.35),
+                blurRadius: 14.0,
+              ),
+          ],
+        ),
         child: Column(
           children: [
             Stack(
@@ -62,7 +81,10 @@ class LifeGoalSelector extends StatelessWidget {
             Text(goal.title, style: TextStyles.bold16),
             Text(goal.description,
                 textAlign: TextAlign.center,
-                style: TextStyles.medium13.copyWith(height: 1.6)),
+                style: TextStyles.medium13.copyWith(
+                  height: 1.4,
+                  color: EquinomixColors.textSecondary,
+                )),
           ],
         ),
       ),
